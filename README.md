@@ -59,7 +59,7 @@ Backend tests cover cleaning, missing and invalid values, aggregation, duplicate
 ## Limitations
 
 - This MVP reads a bundled JSON file on each request. It is intended for a small, static dataset rather than high request volume or streaming telemetry.
-- Duplicate detection uses date, normalized service, and region as the natural record key and keeps the first occurrence because the source has no record identifier.
+- Duplicate detection uses date, normalized service, and region as the natural record key. Exact duplicates collapse to one row; if rows with the same key disagree, all rows for that key are excluded because the source has no record identifier to show which value is correct.
 - Insight thresholds are simple fixed operational heuristics and should be tuned to each service's SLOs.
 - Date controls accept arbitrary dates; ranges without data yield empty charts and summary values.
 
